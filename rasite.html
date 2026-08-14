@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CMS Academy | Communication & Media Studies</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --bg:#07090d;
+    --bg2:#0d1118;
+    --card:#111722;
+    --card2:#151c28;
+    --text:#f4f7fb;
+    --muted:#8d98a8;
+    --primary:#6c63ff;
+    --primary2:#8b83ff;
+    --green:#27d17f;
+    --red:#ff5d6c;
+    --border:rgba(255,255,255,.08);
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Inter,Arial,sans-serif;
+    background:
+        radial-gradient(circle at 15% 10%,rgba(108,99,255,.15),transparent 30%),
+        radial-gradient(circle at 85% 20%,rgba(39,209,127,.08),transparent 25%),
+        var(--bg);
+    color:var(--text);
+    min-height:100vh;
+}
+
+button,
+input{
+    font-family:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+    height:76px;
+    padding:0 6%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid var(--border);
+    background:rgba(7,9,13,.78);
+    backdrop-filter:blur(18px);
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-weight:800;
+    font-size:19px;
+}
+
+.logo-icon{
+    width:40px;
+    height:40px;
+    border-radius:12px;
+    background:linear-gradient(135deg,var(--primary),#a59fff);
+    display:grid;
+    place-items:center;
+    font-weight:900;
+}
+
+.nav-right{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.nav-btn{
+    border:1px solid var(--border);
+    background:#11151d;
+    color:white;
+    padding:10px 17px;
+    border-radius:10px;
+}
+
+.nav-btn:hover{
+    border-color:var(--primary);
+}
+
+/* ================= LANDING ================= */
+
+.hero{
+    min-height:calc(100vh - 76px);
+    display:flex;
+    align-items:center;
+    padding:80px 8%;
+}
+
+.hero-grid{
+    max-width:1250px;
+    width:100%;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:70px;
+    align-items:center;
+}
+
+.badge{
+    display:inline-flex;
+    padding:8px 13px;
+    border:1px solid rgba(108,99,255,.3);
+    background:rgba(108,99,255,.08);
+    color:#b6b1ff;
+    border-radius:50px;
+    font-size:13px;
+    margin-bottom:25px;
+}
+
+.hero h1{
+    font-size:clamp(45px,6vw,78px);
+    line-height:.98;
+    letter-spacing:-3px;
+    margin-bottom:25px;
+}
+
+.hero h1 span{
+    color:var(--primary2);
+}
+
+.hero p{
+    color:var(--muted);
+    line-height:1.8;
+    max-width:650px;
+    font-size:17px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:12px;
+    margin-top:35px;
+}
+
+.primary-btn{
+    border:none;
+    color:white;
+    padding:14px 22px;
+    border-radius:12px;
+    background:linear-gradient(135deg,var(--primary),#857eff);
+    font-weight:700;
+    box-shadow:0 10px 35px rgba(108,99,255,.25);
+}
+
+.secondary-btn{
+    border:1px solid var(--border);
+    color:white;
+    padding:14px 22px;
+    border-radius:12px;
+    background:#11151d;
+}
+
+.hero-card{
+    background:linear-gradient(145deg,#141b28,#0c1017);
+    border:1px solid var(--border);
+    border-radius:25px;
+    padding:25px;
+    box-shadow:0 30px 80px rgba(0,0,0,.35);
+}
+
+.dashboard-preview{
+    border:1px solid var(--border);
+    border-radius:18px;
+    overflow:hidden;
+    background:#090c11;
+}
+
+.preview-top{
+    padding:18px;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+}
+
+.preview-body{
+    padding:20px;
+}
+
+.preview-stat{
+    display:flex;
+    gap:12px;
+    margin-bottom:18px;
+}
+
+.stat-box{
+    flex:1;
+    padding:18px;
+    background:#111722;
+    border-radius:13px;
+    border:1px solid var(--border);
+}
+
+.stat-box small{
+    color:var(--muted);
+}
+
+.stat-box strong{
+    display:block;
+    font-size:23px;
+    margin-top:5px;
+}
+
+.preview-course{
+    padding:17px;
+    background:#111722;
+    border-radius:13px;
+    margin-top:10px;
+}
+
+.progress{
+    height:6px;
+    background:#202735;
+    border-radius:10px;
+    overflow:hidden;
+    margin-top:12px;
+}
+
+.progress span{
+    display:block;
+    height:100%;
+    background:linear-gradient(90deg,var(--primary),#a49eff);
+}
+
+/* ================= LOGIN ================= */
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.75);
+    backdrop-filter:blur(12px);
+    z-index:500;
+    display:none;
+    place-items:center;
+    padding:20px;
+}
+
+.overlay.active{
+    display:grid;
+}
+
+.login-box{
+    width:100%;
+    max-width:430px;
+    background:#0d121a;
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:35px;
+    position:relative;
+    box-shadow:0 30px 100px rgba(0,0,0,.55);
+}
+
+.close{
+    position:absolute;
+    right:20px;
+    top:18px;
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    border:1px solid var(--border);
+    background:#141a23;
+    color:white;
+}
+
+.login-box h2{
+    font-size:28px;
+    margin-bottom:8px;
+}
+
+.login-box > p{
+    color:var(--muted);
+    font-size:14px;
+    margin-bottom:28px;
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+.form-group label{
+    display:block;
+    font-size:13px;
+    color:#aab3c2;
+    margin-bottom:8px;
+}
+
+.form-group input{
+    width:100%;
+    background:#080b10;
+    color:white;
+    border:1px solid var(--border);
+    padding:14px;
+    border-radius:10px;
+    outline:none;
+}
+
+.form-group input:focus{
+    border-color:var(--primary);
+}
+
+.login-submit{
+    width:100%;
+    padding:14px;
+    border:0;
+    border-radius:11px;
+    background:linear-gradient(135deg,var(--primary),#857eff);
+    color:white;
+    font-weight:700;
+    margin-top:5px;
+}
+
+.demo-info{
+    margin-top:20px;
+    background:#111722;
+    border:1px solid var(--border);
+    padding:14px;
+    border-radius:10px;
+    font-size:12px;
+    color:var(--muted);
+}
+
+.error{
+    color:#ff7180;
+    font-size:13px;
+    margin-top:12px;
+    display:none;
+}
+
+/* ================= DASHBOARD ================= */
+
+#dashboard{
+    display:none;
+}
+
+.dashboard-layout{
+    display:grid;
+    grid-template-columns:250px 1fr;
+    min-height:calc(100vh - 76px);
+}
+
+.sidebar{
+    border-right:1px solid var(--border);
+    background:#090c12;
+    padding:25px 15px;
+}
+
+.side-item{
+    padding:13px 15px;
+    border-radius:10px;
+    margin-bottom:5px;
+    color:#929cab;
+    cursor:pointer;
+}
+
+.side-item.active,
+.side-item:hover{
+    background:#151b27;
+    color:white;
+}
+
+.main{
+    padding:35px 5%;
+    max-width:1450px;
+    width:100%;
+}
+
+.welcome{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    align-items:flex-start;
+    margin-bottom:30px;
+}
+
+.welcome h2{
+    font-size:32px;
+    margin-bottom:7px;
+}
+
+.welcome p{
+    color:var(--muted);
+}
+
+.student-status{
+    padding:10px 14px;
+    background:rgba(39,209,127,.09);
+    border:1px solid rgba(39,209,127,.2);
+    color:#59e49d;
+    border-radius:10px;
+    font-size:13px;
+}
+
+/* stats */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-bottom:30px;
+}
+
+.stat{
+    background:var(--card);
+    border:1px solid var(--border);
+    padding:22px;
+    border-radius:15px;
+}
+
+.stat label{
+    color:var(--muted);
+    font-size:13px;
+}
+
+.stat h3{
+    margin-top:9px;
+    font-size:28px;
+}
+
+/* section */
+
+.section-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.section-header h3{
+    font-size:21px;
+}
+
+.course-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.lesson{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:20px;
+    transition:.25s;
+}
+
+.lesson:hover{
+    transform:translateY(-4px);
+    border-color:rgba(108,99,255,.4);
+}
+
+.lesson-number{
+    color:#9b94ff;
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:12px;
+}
+
+.lesson h4{
+    margin-bottom:8px;
+    font-size:17px;
+}
+
+.lesson p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.6;
+}
+
+.lesson-actions{
+    display:flex;
+    gap:8px;
+    margin-top:17px;
+}
+
+.lesson-btn{
+    flex:1;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid var(--border);
+    background:#161d29;
+    color:white;
+    font-size:12px;
+}
+
+.lesson-btn.video{
+    background:rgba(108,99,255,.13);
+    border-color:rgba(108,99,255,.25);
+}
+
+/* payment */
+
+.payment{
+    margin-top:30px;
+    background:linear-gradient(135deg,#111827,#0d121a);
+    border:1px solid var(--border);
+    padding:22px;
+    border-radius:16px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.payment h4{
+    margin-bottom:5px;
+}
+
+.payment p{
+    color:var(--muted);
+    font-size:13px;
+}
+
+.paid{
+    color:#5be7a0;
+    font-weight:700;
+}
+
+/* ================= VIDEO MODAL ================= */
+
+.video-modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.88);
+    z-index:600;
+    display:none;
+    place-items:center;
+    padding:20px;
+}
+
+.video-modal.active{
+    display:grid;
+}
+
+.video-box{
+    width:min(900px,100%);
+    background:#090d13;
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:15px;
+}
+
+.video-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:5px 5px 15px;
+}
+
+.video-header h3{
+    font-size:17px;
+}
+
+.video-placeholder{
+    aspect-ratio:16/9;
+    border-radius:12px;
+    background:
+        radial-gradient(circle,#252d3b 1px,transparent 1px);
+    background-size:15px 15px;
+    background-color:#080b10;
+    display:grid;
+    place-items:center;
+    text-align:center;
+    padding:30px;
+}
+
+.play-circle{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    background:var(--primary);
+    display:grid;
+    place-items:center;
+    font-size:25px;
+    margin:auto auto 15px;
+}
+
+.video-placeholder p{
+    color:var(--muted);
+    max-width:450px;
+    margin:auto;
+    line-height:1.6;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1000px){
+
+    .hero-grid{
+        grid-template-columns:1fr;
+    }
+
+    .course-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .dashboard-layout{
+        grid-template-columns:1fr;
+    }
+
+    .sidebar{
+        display:none;
+    }
+}
+
+@media(max-width:650px){
+
+    .navbar{
+        padding:0 4%;
+    }
+
+    .hero{
+        padding:60px 5%;
+    }
+
+    .hero h1{
+        letter-spacing:-2px;
+    }
+
+    .hero-buttons{
+        flex-direction:column;
+    }
+
+    .stats{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .course-grid{
+        grid-template-columns:1fr;
+    }
+
+    .main{
+        padding:25px 5%;
+    }
+
+    .welcome{
+        flex-direction:column;
+    }
+
+    .payment{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+        <div class="logo-icon">CM</div>
+        <span>CMS ACADEMY</span>
+    </div>
+
+    <div class="nav-right">
+        <button class="nav-btn" onclick="openLogin()">
+            Student Login
+        </button>
+    </div>
+
+</header>
+
+
+<!-- ================= LANDING PAGE ================= -->
+
+<section class="hero" id="landing">
+
+    <div class="hero-grid">
+
+        <div>
+
+            <div class="badge">
+                A/L • COMMUNICATION & MEDIA STUDIES
+            </div>
+
+            <h1>
+                Learn.
+                <span>Create.</span>
+                Communicate.
+            </h1>
+
+            <p>
+                Your complete digital learning platform for
+                Advanced Level Communication & Media Studies.
+                Access lessons, video classes, notes and
+                examination resources from one secure student portal.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button class="primary-btn" onclick="openLogin()">
+                    Access Student Portal
+                </button>
+
+                <button class="secondary-btn" onclick="document.getElementById('features').scrollIntoView()">
+                    Explore LMS
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-card">
+
+            <div class="dashboard-preview">
+
+                <div class="preview-top">
+                    <strong>Student Dashboard</strong>
+                    <span style="color:#59e49d">● Online</span>
+                </div>
+
+                <div class="preview-body">
+
+                    <div class="preview-stat">
+
+                        <div class="stat-box">
+                            <small>Lessons</small>
+                            <strong>10</strong>
+                        </div>
+
+                        <div class="stat-box">
+                            <small>Progress</small>
+                            <strong>72%</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="preview-course">
+                        <small style="color:#8d98a8">
+                            CURRENT LESSON
+                        </small>
+
+                        <div style="margin-top:7px">
+                            Media & Communication
+                        </div>
+
+                        <div class="progress">
+                            <span style="width:72%"></span>
+                        </div>
+                    </div>
+
+                    <div class="preview-course">
+                        <small style="color:#8d98a8">
+                            VIDEO CLASS
+                        </small>
+
+                        <div style="margin-top:7px">
+                            Introduction to Mass Media
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+
+<section id="features" style="padding:70px 8%;border-top:1px solid var(--border)">
+
+    <div style="max-width:1100px;margin:auto;text-align:center">
+
+        <div class="badge">
+            DIGITAL LEARNING SYSTEM
+        </div>
+
+        <h2 style="font-size:38px;margin-bottom:15px">
+            Everything for your A/L journey
+        </h2>
+
+        <p style="color:var(--muted);max-width:650px;margin:auto;line-height:1.7">
+            A centralized learning environment for students
+            to access their lessons, papers, videos and
+            learning resources.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= LOGIN ================= -->
+
+<div class="overlay" id="loginOverlay">
+
+    <div class="login-box">
+
+        <button class="close" onclick="closeLogin()">×</button>
+
+        <h2>Student Login</h2>
+
+        <p>
+            Enter your Student ID and password to access
+            your learning dashboard.
+        </p>
+
+        <form onsubmit="login(event)">
+
+            <div class="form-group">
+
+                <label>Student ID</label>
+
+                <input
+                    id="studentID"
+                    type="text"
+                    placeholder="CMS2026-001"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Password</label>
+
+                <input
+                    id="password"
+                    type="password"
+                    placeholder="Enter password"
+                    required
+                >
+
+            </div>
+
+            <button class="login-submit">
+                Login to LMS
+            </button>
+
+            <div class="error" id="loginError">
+                Invalid Student ID or password.
+            </div>
+
+        </form>
+
+        <div class="demo-info">
+
+            <strong>Demo Account</strong><br><br>
+
+            Student ID: CMS2026-001<br>
+            Password: 123456
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= DASHBOARD ================= -->
+
+<section id="dashboard">
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+
+            <div class="side-item active">
+                Dashboard
+            </div>
+
+            <div class="side-item">
+                My Lessons
+            </div>
+
+            <div class="side-item">
+                Video Classes
+            </div>
+
+            <div class="side-item">
+                Question Papers
+            </div>
+
+            <div class="side-item">
+                Downloads
+            </div>
+
+            <div class="side-item">
+                My Profile
+            </div>
+
+            <div
+                class="side-item"
+                onclick="logout()"
+                style="color:#ff707d;margin-top:25px"
+            >
+                Logout
+            </div>
+
+        </aside>
+
+
+        <main class="main">
+
+            <div class="welcome">
+
+                <div>
+
+                    <h2>
+                        Welcome back, Dasun 👋
+                    </h2>
+
+                    <p>
+                        Continue your Communication & Media Studies journey.
+                    </p>
+
+                </div>
+
+                <div class="student-status">
+                    ● Payment Active
+                </div>
+
+            </div>
+
+
+            <!-- STATS -->
+
+            <div class="stats">
+
+                <div class="stat">
+                    <label>Student ID</label>
+                    <h3 style="font-size:19px">
+                        CMS2026-001
+                    </h3>
+                </div>
+
+                <div class="stat">
+                    <label>Lessons</label>
+                    <h3>10</h3>
+                </div>
+
+                <div class="stat">
+                    <label>Videos</label>
+                    <h3>18</h3>
+                </div>
+
+                <div class="stat">
+                    <label>Progress</label>
+                    <h3>72%</h3>
+                </div>
+
+            </div>
+
+
+            <!-- LESSONS -->
+
+            <div class="section-header">
+
+                <h3>
+                    Course Lessons
+                </h3>
+
+                <span style="color:#8d98a8;font-size:13px">
+                    A/L Communication & Media Studies
+                </span>
+
+            </div>
+
+
+            <div class="course-grid" id="lessonGrid"></div>
+
+
+            <!-- PAYMENT -->
+
+            <div class="payment">
+
+                <div>
+
+                    <h4>
+                        Monthly Class Payment
+                    </h4>
+
+                    <p>
+                        Your access is currently active until
+                        30 September 2026.
+                    </p>
+
+                </div>
+
+                <div class="paid">
+                    ✓ PAYMENT ACTIVE
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</section>
+
+
+<!-- ================= VIDEO MODAL ================= -->
+
+<div class="video-modal" id="videoModal">
+
+    <div class="video-box">
+
+        <div class="video-header">
+
+            <h3 id="videoTitle">
+                Video Lesson
+            </h3>
+
+            <button class="close" onclick="closeVideo()">
+                ×
+            </button>
+
+        </div>
+
+        <div class="video-placeholder">
+
+            <div>
+
+                <div class="play-circle">
+                    ▶
+                </div>
+
+                <h3>
+                    Protected Class Video
+                </h3>
+
+                <p>
+                    This is a dummy protected video area.
+                    In the production LMS, your private
+                    video player would appear here.
+                </p>
+
+                <button
+                    class="primary-btn"
+                    style="margin-top:20px"
+                    onclick="alert('Connect your private video URL here.')"
+                >
+                    Play Video
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* ================= DEMO ACCOUNT ================= */
+
+const DEMO_USER = {
+    id: "CMS2026-001",
+    password: "123456"
+};
+
+
+/* ================= LESSON DATA ================= */
+
+const lessons = [
+
+    {
+        number:"01",
+        title:"Introduction to Communication",
+        description:"Communication concepts, processes and basic theories."
+    },
+
+    {
+        number:"02",
+        title:"Media and Society",
+        description:"Understanding the relationship between media and society."
+    },
+
+    {
+        number:"03",
+        title:"Mass Communication",
+        description:"Introduction to mass communication and its characteristics."
+    },
+
+    {
+        number:"04",
+        title:"Print Media",
+        description:"Newspapers, magazines and traditional print media."
+    },
+
+    {
+        number:"05",
+        title:"Broadcast Media",
+        description:"Radio, television and broadcasting technologies."
+    },
+
+    {
+        number:"06",
+        title:"Digital Media",
+        description:"Internet, social media and digital communication."
+    },
+
+    {
+        number:"07",
+        title:"Media Production",
+        description:"Basic concepts of video, audio and visual production."
+    },
+
+    {
+        number:"08",
+        title:"Media Ethics",
+        description:"Ethics, responsibility and professional media practice."
+    },
+
+    {
+        number:"09",
+        title:"Media Literacy",
+        description:"Critical thinking and understanding media messages."
+    },
+
+    {
+        number:"10",
+        title:"A/L Examination Revision",
+        description:"Past papers, model questions and final revision."
+    }
+
+];
+
+
+/* ================= CREATE LESSONS ================= */
+
+const lessonGrid =
+    document.getElementById("lessonGrid");
+
+lessons.forEach((lesson,index)=>{
+
+    const card = document.createElement("div");
+
+    card.className = "lesson";
+
+    card.innerHTML = `
+
+        <div class="lesson-number">
+            LESSON ${lesson.number}
+        </div>
+
+        <h4>
+            ${lesson.title}
+        </h4>
+
+        <p>
+            ${lesson.description}
+        </p>
+
+        <div class="progress">
+            <span style="width:${index < 6 ? 100 : 30}%"></span>
+        </div>
+
+        <div class="lesson-actions">
+
+            <button
+                class="lesson-btn"
+                onclick="openNotes('${lesson.title}')"
+            >
+                Notes
+            </button>
+
+            <button
+                class="lesson-btn video"
+                onclick="openVideo('${lesson.title}')"
+            >
+                ▶ Video
+            </button>
+
+        </div>
+
+    `;
+
+    lessonGrid.appendChild(card);
+
+});
+
+
+/* ================= LOGIN ================= */
+
+function openLogin(){
+
+    document
+        .getElementById("loginOverlay")
+        .classList
+        .add("active");
+
+}
+
+
+function closeLogin(){
+
+    document
+        .getElementById("loginOverlay")
+        .classList
+        .remove("active");
+
+}
+
+
+function login(event){
+
+    event.preventDefault();
+
+    const id =
+        document.getElementById("studentID").value.trim();
+
+    const password =
+        document.getElementById("password").value.trim();
+
+    const error =
+        document.getElementById("loginError");
+
+
+    if(
+        id === DEMO_USER.id &&
+        password === DEMO_USER.password
+    ){
+
+        error.style.display = "none";
+
+        closeLogin();
+
+        document.getElementById("landing").style.display =
+            "none";
+
+        document.getElementById("features").style.display =
+            "none";
+
+        document.getElementById("dashboard").style.display =
+            "block";
+
+        window.scrollTo(0,0);
+
+    }else{
+
+        error.style.display = "block";
+
+    }
+
+}
+
+
+/* ================= LOGOUT ================= */
+
+function logout(){
+
+    document.getElementById("dashboard").style.display =
+        "none";
+
+    document.getElementById("landing").style.display =
+        "flex";
+
+    document.getElementById("features").style.display =
+        "block";
+
+    window.scrollTo(0,0);
+
+}
+
+
+/* ================= NOTES ================= */
+
+function openNotes(title){
+
+    alert(
+        "Dummy Notes\n\n" +
+        title +
+        "\n\nPDF / lesson notes will be connected here."
+    );
+
+}
+
+
+/* ================= VIDEO ================= */
+
+function openVideo(title){
+
+    document.getElementById("videoTitle").innerText =
+        title;
+
+    document
+        .getElementById("videoModal")
+        .classList
+        .add("active");
+
+}
+
+
+function closeVideo(){
+
+    document
+        .getElementById("videoModal")
+        .classList
+        .remove("active");
+
+}
+
+
+/* ================= ESCAPE ================= */
+
+document.addEventListener("keydown",(event)=>{
+
+    if(event.key === "Escape"){
+
+        closeLogin();
+        closeVideo();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
